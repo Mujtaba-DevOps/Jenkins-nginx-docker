@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>First Project: Clone → Dockerize → CI/CD (Jenkins)</title>
+
+<!-- Open Graph -->
+<meta property="og:title" content="My First Clone → Dockerize → CI/CD (Jenkins)" />
+<meta property="og:description" content="I cloned my first repo, created a static HTML page, built a Docker image, and set up CI/CD with Jenkins. Here's the walkthrough and demo." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://via.placeholder.com/1200x630.png?text=Clone+Dockerize+CI%2FCD" />
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#0b1220;
+--card:#0f1724;
+--muted:#9aa6b2;
+--accent:#6ee7b7;
+font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+color: #e6eef6;
+}
+html,body{height:100%;margin:0;background:linear-gradient(180deg,#041025 0%, #071727 100%);padding:28px}
+.container{max-width:900px;margin:0 auto}
+header{display:flex;align-items:center;gap:18px;margin-bottom:20px}
+.badge{background:var(--card);padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+h1{margin:0;font-size:22px}
+p.lead{margin:6px 0 0;color:var(--muted)}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:10px;margin-top:18px;border:1px solid rgba(255,255,255,0.03)}
+h2{margin:0 0 12px;font-size:16px}
+pre{background:#071226;padding:12px;border-radius:8px;overflow:auto;color:#dbeafe;font-size:13px;border:1px solid rgba(255,255,255,0.02)}
+ul{color:var(--muted);line-height:1.6}
+.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.pill{background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:999px;font-weight:600;color:var(--muted);font-size:13px}
+.pill a{color:var(--accent);text-decoration:none}
+.btn{display:inline-block;background:linear-gradient(90deg,#10b981,#06b6d4);padding:10px 14px;border-radius:8px;color:#012;font-weight:700;text-decoration:none;margin-top:10px}
+footer{color:var(--muted);font-size:13px;margin-top:28px}
+@media (max-width:640px){ h1{font-size:18px} }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="badge">
+<strong>🚀 Project</strong>
+<div style="font-size:12px;color:var(--muted)">Static site • Docker • Jenkins CI/CD</div>
+</div>
+<div>
+<h1>My First Clone → Dockerize → CI/CD (Jenkins)</h1>
+<p class="lead">I cloned my first GitHub repo, built a static HTML page, created a Docker image, and used Jenkins to deploy it to an EC2 agent. Here's the quick guide and demo link.</p>
+</div>
+</header>
+
+<section class="card" aria-labelledby="overview">
+<h2 id="overview">Overview</h2>
+<ul>
+<li><strong>What I did:</strong> Clone a repo → create <code>index.html</code> → Dockerize with Nginx → CI pipeline with Jenkins → run on EC2 agent.</li>
+<li><strong>Why:</strong> To learn the end-to-end developer workflow: code → container → CI/CD → deployment.</li>
+</ul>
+
+<div class="meta">
+<div class="pill">Repo: <a href="https://github.com/mujtaba-dev/notes-app" target="_blank">GitHub</a></div>
+<div class="pill">Docker image: <span style="color:var(--accent)">mujtaba/notes-app</span></div>
+<div class="pill">Deployed to: <a href="http://13.232.145.21:8000" target="_blank">http://13.232.145.21:8000</a></div>
+</div>
+</section>
+
+<section class="card" aria-labelledby="files">
+<h2 id="files">Files I pushed to GitHub</h2>
+<ul>
+<li><code>index.html</code> — the static page (this file).</li>
+<li><code>default.conf</code> — Nginx config set to listen on port <strong>8000</strong>.</li>
+<li><code>Dockerfile</code> — builds the Nginx image and copies the HTML file.</li>
+</ul>
+
+<h2 style="margin-top:14px">Key commands I ran locally</h2>
+<pre>
+# build the image locally
+docker build -t notes-app:latest .
+
+# test run locally (map 8000)
+docker run -d --name notes-app -p 8000:8000 notes-app:latest
+
+# push to Docker Hub
+docker tag notes-app:latest mujtaba/notes-app:latest
+docker push mujtaba/notes-app:latest
+</pre>
+</section>
+
+<section class="card" aria-labelledby="jenkins">
+<h2 id="jenkins">Jenkins CI/CD (pipeline)</h2>
+<ul>
+<li>Checkout code from GitHub.</li>
+<li>Build Docker image on the Jenkins agent (EC2).</li>
+<li>Stop any previous container and run the new container on port <strong>8000</strong>.</li>
+</ul>
+
+<h2 style="margin-top:12px">Example <code>Jenkinsfile</code></h2>
+<pre>
+pipeline {
+  agent any
+  environment { IMAGE = 'notes-app:latest' }
+  stages {
+    stage('Checkout') {
+      steps { git url: 'https://github.com/mujtaba-dev/notes-app', branch: 'main' }
+    }
+    stage('Build image') {
+      steps { sh 'docker build -t ${IMAGE} .' }
+    }
+    stage('Run') {
+      steps {
+        sh '''
+        docker stop notes-app || true
+        docker rm notes-app || true
+        docker run -d --name notes-app -p 8000:8000 ${IMAGE}
+        '''
+      }
+    }
+  }
+}
+</pre>
+</section>
+
+<section class="card" aria-labelledby="demo">
+<h2 id="demo">Demo & Next steps</h2>
+<p style="color:var(--muted)">Open the site after deployment:</p>
+<p style="font-weight:700"><a href="http://13.232.145.21:8000" target="_blank" style="color:var(--accent);text-decoration:none">http://13.232.145.21:8000</a></p>
+
+<p style="margin-top:10px;color:var(--muted)">Next I plan to:</p>
+<ul>
+<li>Push the image to DockerHub with version tags.</li>
+<li>Add a GitHub Actions workflow for PR checks.</li>
+<li>Secure the server and add monitoring.</li>
+</ul>
+
+<a class="btn" href="https://github.com/mujtaba-dev/notes-app" target="_blank">View on GitHub</a>
+</section>
+
+<footer>
+Congrats — end-to-end deploy completed! 🎉
+</footer>
+</div>
+</body>
+</html>
