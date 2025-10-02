@@ -13,97 +13,163 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
---bg:#0b1220;
---card:#0f1724;
---muted:#9aa6b2;
---accent:#6ee7b7;
-font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-color: #e6eef6;
+:root {
+  --bg: #0b1220;
+  --card: #0f1724;
+  --muted: #9aa6b2;
+  --accent: #6ee7b7;
+  --primary-btn: linear-gradient(90deg,#10b981,#06b6d4);
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #e6eef6;
 }
-html,body{height:100%;margin:0;background:linear-gradient(180deg,#041025 0%, #071727 100%);padding:28px}
-.container{max-width:900px;margin:0 auto}
-header{display:flex;align-items:center;gap:18px;margin-bottom:20px}
-.badge{background:var(--card);padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
-h1{margin:0;font-size:22px}
-p.lead{margin:6px 0 0;color:var(--muted)}
-.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:10px;margin-top:18px;border:1px solid rgba(255,255,255,0.03)}
-h2{margin:0 0 12px;font-size:16px}
-pre{background:#071226;padding:12px;border-radius:8px;overflow:auto;color:#dbeafe;font-size:13px;border:1px solid rgba(255,255,255,0.02)}
-ul{color:var(--muted);line-height:1.6}
-.meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
-.pill{background:rgba(255,255,255,0.03);padding:8px 10px;border-radius:999px;font-weight:600;color:var(--muted);font-size:13px}
-.pill a{color:var(--accent);text-decoration:none}
-.btn{display:inline-block;background:linear-gradient(90deg,#10b981,#06b6d4);padding:10px 14px;border-radius:8px;color:#012;font-weight:700;text-decoration:none;margin-top:10px}
-footer{color:var(--muted);font-size:13px;margin-top:28px}
-@media (max-width:640px){ h1{font-size:18px} }
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  background: linear-gradient(180deg,#041025 0%, #071727 100%);
+  line-height: 1.6;
+}
+
+.container { max-width: 900px; margin: 0 auto; padding: 28px 16px; }
+
+header { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
+
+.badge {
+  display: inline-block;
+  background: var(--card);
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.05);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+h1 { margin: 0; font-size: 26px; font-weight: 700; color: #fff; }
+
+p.lead { margin: 4px 0 0; font-size: 16px; color: var(--muted); }
+
+.card {
+  background: var(--card);
+  padding: 22px;
+  border-radius: 12px;
+  margin-top: 20px;
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+}
+
+.card:hover { transform: translateY(-2px); }
+
+h2 { margin: 0 0 12px; font-size: 18px; font-weight: 600; color: #fff; }
+
+pre {
+  background: #071226;
+  padding: 14px;
+  border-radius: 8px;
+  overflow-x: auto;
+  color: #dbeafe;
+  font-size: 14px;
+  border: 1px solid rgba(255,255,255,0.02);
+}
+
+ul { color: var(--muted); padding-left: 18px; }
+
+.meta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+
+.pill {
+  background: rgba(255,255,255,0.05);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pill a { color: var(--accent); text-decoration: none; }
+
+.btn {
+  display: inline-block;
+  background: var(--primary-btn);
+  padding: 12px 20px;
+  border-radius: 10px;
+  color: #012;
+  font-weight: 700;
+  text-decoration: none;
+  margin-top: 16px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+
+footer { color: var(--muted); font-size: 13px; margin-top: 32px; text-align: center; }
+
+@media (max-width:640px){
+  h1{font-size:22px}
+  h2{font-size:16px}
+}
 </style>
 </head>
 <body>
 <div class="container">
 <header>
-<div class="badge">
-<strong>🚀 Project</strong>
-<div style="font-size:12px;color:var(--muted)">Static site • Docker • Jenkins CI/CD</div>
-</div>
-<div>
-<h1>My First Clone → Dockerize → CI/CD (Jenkins)</h1>
-<p class="lead">I cloned my first GitHub repo, built a static HTML page, created a Docker image, and used Jenkins to deploy it to an EC2 agent. Here's the quick guide and demo link.</p>
-</div>
+  <div class="badge">🚀 Project • Static HTML • Docker • Jenkins CI/CD</div>
+  <h1>My First Clone → Dockerize → CI/CD (Jenkins)</h1>
+  <p class="lead">I cloned my first GitHub repo, created a static HTML page, built a Docker image, and deployed it via Jenkins to an EC2 agent. Here’s a clean walkthrough and live demo.</p>
 </header>
 
 <section class="card" aria-labelledby="overview">
 <h2 id="overview">Overview</h2>
 <ul>
-<li><strong>What I did:</strong> Clone a repo → create <code>index.html</code> → Dockerize with Nginx → CI pipeline with Jenkins → run on EC2 agent.</li>
-<li><strong>Why:</strong> To learn the end-to-end developer workflow: code → container → CI/CD → deployment.</li>
+<li><strong>What I did:</strong> Clone a repo → create <code>index.html</code> → Dockerize with Nginx → Jenkins CI/CD → deploy on EC2.</li>
+<li><strong>Why:</strong> To learn the end-to-end workflow for deploying a static HTML site.</li>
 </ul>
 
 <div class="meta">
-<div class="pill">Repo: <a href="https://github.com/mujtaba-dev/notes-app" target="_blank">GitHub</a></div>
-<div class="pill">Docker image: <span style="color:var(--accent)">mujtaba/notes-app</span></div>
-<div class="pill">Deployed to: <a href="http://13.232.145.21:8000" target="_blank">http://13.232.145.21:8000</a></div>
+<div class="pill">Repo: <a href="https://github.com/Mujtaba-DevOps/Jenkins-nginx-docker" target="_blank">GitHub</a></div>
+<div class="pill">Docker image: <span style="color:var(--accent)">mujtaba/html-page</span></div>
+<div class="pill">Deployed to: <a href="http://54.90.230.192:8000" target="_blank">54.90.230.192:8000</a></div>
 </div>
 </section>
 
 <section class="card" aria-labelledby="files">
-<h2 id="files">Files I pushed to GitHub</h2>
+<h2 id="files">Files Pushed to GitHub</h2>
 <ul>
-<li><code>index.html</code> — the static page (this file).</li>
-<li><code>default.conf</code> — Nginx config set to listen on port <strong>8000</strong>.</li>
-<li><code>Dockerfile</code> — builds the Nginx image and copies the HTML file.</li>
+<li><code>index.html</code> — the static page.</li>
+<li><code>default.conf</code> — Nginx configuration listening on port <strong>8000</strong>.</li>
+<li><code>Dockerfile</code> — builds the Nginx container and copies the HTML file.</li>
 </ul>
 
-<h2 style="margin-top:14px">Key commands I ran locally</h2>
+<h2>Key Commands I Ran Locally</h2>
 <pre>
-# build the image locally
-docker build -t notes-app:latest .
+# build the Docker image
+docker build -t html-page:latest .
 
-# test run locally (map 8000)
-docker run -d --name notes-app -p 8000:8000 notes-app:latest
+# test run locally (port 8000)
+docker run -d --name html-page -p 8000:8000 html-page:latest
 
 # push to Docker Hub
-docker tag notes-app:latest mujtaba/notes-app:latest
-docker push mujtaba/notes-app:latest
+docker tag html-page:latest mujtaba/html-page:latest
+docker push mujtaba/html-page:latest
 </pre>
 </section>
 
 <section class="card" aria-labelledby="jenkins">
-<h2 id="jenkins">Jenkins CI/CD (pipeline)</h2>
+<h2 id="jenkins">Jenkins CI/CD Pipeline</h2>
 <ul>
 <li>Checkout code from GitHub.</li>
-<li>Build Docker image on the Jenkins agent (EC2).</li>
+<li>Build Docker image on Jenkins agent (EC2).</li>
 <li>Stop any previous container and run the new container on port <strong>8000</strong>.</li>
 </ul>
 
-<h2 style="margin-top:12px">Example <code>Jenkinsfile</code></h2>
+<h2>Example <code>Jenkinsfile</code></h2>
 <pre>
 pipeline {
   agent any
-  environment { IMAGE = 'notes-app:latest' }
+  environment { IMAGE = 'mujtaba/html-page:latest' }
   stages {
     stage('Checkout') {
-      steps { git url: 'https://github.com/mujtaba-dev/notes-app', branch: 'main' }
+      steps { git url: 'https://github.com/Mujtaba-DevOps/Jenkins-nginx-docker', branch: 'main' }
     }
     stage('Build image') {
       steps { sh 'docker build -t ${IMAGE} .' }
@@ -111,9 +177,9 @@ pipeline {
     stage('Run') {
       steps {
         sh '''
-        docker stop notes-app || true
-        docker rm notes-app || true
-        docker run -d --name notes-app -p 8000:8000 ${IMAGE}
+        docker stop html-page || true
+        docker rm html-page || true
+        docker run -d --name html-page -p 8000:8000 ${IMAGE}
         '''
       }
     }
@@ -123,22 +189,22 @@ pipeline {
 </section>
 
 <section class="card" aria-labelledby="demo">
-<h2 id="demo">Demo & Next steps</h2>
-<p style="color:var(--muted)">Open the site after deployment:</p>
-<p style="font-weight:700"><a href="http://13.232.145.21:8000" target="_blank" style="color:var(--accent);text-decoration:none">http://13.232.145.21:8000</a></p>
+<h2 id="demo">Demo & Next Steps</h2>
+<p style="color:var(--muted)">View the live site:</p>
+<p style="font-weight:700"><a href="http://54.90.230.192:8000" target="_blank" style="color:var(--accent);text-decoration:none">http://54.90.230.192:8000</a></p>
 
 <p style="margin-top:10px;color:var(--muted)">Next I plan to:</p>
 <ul>
-<li>Push the image to DockerHub with version tags.</li>
-<li>Add a GitHub Actions workflow for PR checks.</li>
-<li>Secure the server and add monitoring.</li>
+<li>Push Docker image with version tags to DockerHub.</li>
+<li>Add GitHub Actions workflow for PR checks.</li>
+<li>Secure the server and add monitoring tools.</li>
 </ul>
 
-<a class="btn" href="https://github.com/mujtaba-dev/notes-app" target="_blank">View on GitHub</a>
+<a class="btn" href="https://github.com/Mujtaba-DevOps/Jenkins-nginx-docker" target="_blank">View on GitHub</a>
 </section>
 
 <footer>
-Congrats — end-to-end deploy completed! 🎉
+🎉 End-to-end deployment completed — static HTML site live!
 </footer>
 </div>
 </body>
